@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie | Online Food Ordering</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">Foodie<span>.</span></a>
+  <nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#orders">My Orders</a></nav>
+  <div class="top-actions"><span id="welcome"></span><button class="outline" id="auth-button" onclick="openAuth()">Login</button><button class="primary" onclick="openCart()">Cart <span id="cart-count">0</span></button></div>
+</header>
+<section class="hero" id="home">
+  <div><small>FRESH • FAST • DELICIOUS</small><h1>Good food.<br><span>Good mood.</span></h1><p>Your favourite meals, freshly prepared and delivered to your doorstep.</p><a class="primary link-button" href="#menu">Order Now</a></div>
+  <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=1000" alt="Fresh food">
+</section>
+<main>
+<section class="section" id="menu"><div class="heading"><div><small>CHOOSE YOUR FAVOURITE</small><h2>Explore Menu</h2></div><input id="search" placeholder="Search food..." oninput="renderFoods()"></div>
+<div id="categories" class="categories"></div><div id="food-grid" class="food-grid"></div></section>
+<section class="section" id="orders"><small>YOUR ACCOUNT</small><h2>My Orders</h2><div id="orders-list" class="orders-list"><p>Log in to see your orders.</p></div></section>
+<section class="section about"><h2>Food made with care.</h2><p>Browse the menu, add your favourites to the cart and track your orders from your account.</p></section>
+</main>
+<footer>© 2026 Foodie Online Ordering</footer>
+
+<div class="shade" id="cart-shade" onclick="closeCart()"></div>
+<aside class="drawer" id="cart-drawer"><div class="drawer-head"><h2>Your Cart</h2><button class="x" onclick="closeCart()">✕</button></div><div id="cart-items"></div><div class="total"><span>Total</span><strong id="cart-total">₹0</strong></div><button class="primary full" onclick="checkout()">Continue to Checkout</button></aside>
+
+<div class="modal" id="auth-modal"><div class="modal-card"><button class="x modal-x" onclick="closeAuth()">✕</button><h2 id="auth-title">Login</h2>
+<form id="auth-form"><div id="name-field" class="hidden"><label>Name</label><input id="auth-name" autocomplete="name"></div><label>Email</label><input id="auth-email" type="email" required autocomplete="email"><label>Password</label><input id="auth-password" type="password" minlength="8" required autocomplete="current-password"><button class="primary full" id="auth-submit">Login</button></form>
+<p id="auth-toggle">New here? <a href="#" onclick="switchAuth(event)">Create an account</a></p><p id="auth-message" class="message"></p></div></div>
+
+<div class="modal" id="checkout-modal"><div class="modal-card"><button class="x modal-x" onclick="closeCheckout()">✕</button><h2>Delivery details</h2><form id="checkout-form"><label>Customer name</label><input id="customer-name" required><label>Phone number</label><input id="customer-phone" required type="tel"><label>Delivery address</label><textarea id="customer-address" rows="3" required></textarea><p class="hint">Demo project: payment is not collected online. Your order will be saved in MySQL.</p><button class="primary full">Place Order</button></form><p id="checkout-message" class="message"></p></div></div>
+
+<div class="modal" id="admin-modal"><div class="modal-card wide"><button class="x modal-x" onclick="closeAdmin()">✕</button><h2>Admin Dashboard</h2><div class="admin-grid"><section><h3>Add food item</h3><form id="add-food-form"><label>Food name</label><input id="food-name" required><label>Description</label><input id="food-description"><label>Category</label><input id="food-category" required><label>Price (₹)</label><input id="food-price" type="number" min="1" step="0.01" required><label>Image URL</label><input id="food-image"><button class="primary full">Add food</button></form><p id="admin-message" class="message"></p></section><section><h3>Manage orders</h3><div id="admin-orders"></div></section></div></div></div>
+<script src="app.js"></script>
+</body></html>
